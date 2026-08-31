@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>poppi® Prebiotic Soda — Interactive Animated Showcase</title>
+  <meta name="description"
+    content="Next-level interactive product card with CSS clip-path flood, spring 3D transitions, fizzy particle canvas, and animated cart delivery for Poppi Soda.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-flavor="berry">
+  <!-- Top App Navigation -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="brand-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </span>
+      <span class="nav-title">poppi® Prebiotic Soda — <strong>HTML</strong> <strong>CSS</strong>
+        <strong>JS</strong></span>
+    </div>
+    <div class="nav-status">
+      <span class="host-badge">localhost / poppi</span>
+    </div>
+  </header>
+
+  <!-- Main Stage Viewport -->
+  <main class="viewport">
+
+    <!-- Card Frame Wrapper (Starts Collapsed so user can TAP TO OPEN) -->
+    <div class="card-container is-collapsed" id="cardContainer">
+
+      <!-- Circular Color Flood Background for Clip-Path Transition -->
+      <div class="color-flood" id="colorFlood"></div>
+
+      <!-- Main Product Card Widget -->
+      <div class="product-card" id="productCard">
+
+        <!-- Header Bar -->
+        <div class="card-header">
+          <div class="brand-logo">poppi<sup>®</sup></div>
+          <div class="header-right">
+            <button class="sound-toggle-btn" id="soundToggleBtn" title="Toggle Sound Effects"
+              aria-label="Toggle Sound Effects">
+              <span class="sound-icon" id="soundIcon">🔊</span>
+              <span class="sound-text">SOUND ON</span>
+            </button>
+            <span class="ice-badge" id="iceBadge">🫐 5G SUGAR</span>
+            <button class="close-btn" id="closeBtn" aria-label="Close card">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Content Body -->
+        <div class="card-body">
+
+          <!-- Left Column: Details & Actions -->
+          <div class="card-details">
+            <div class="flavor-meta">
+              <span class="flavor-subtitle" id="flavorSubtitle">WILD BERRY</span>
+              <h1 class="product-title" id="productTitle">Soda's Back</h1>
+              <p class="product-specs" id="productSpecs">355 ml · 5 g sugar · 25 cal · Prebiotic</p>
+            </div>
+
+            <!-- Flavor Selector Pills (5 Poppi Flavors) -->
+            <div class="flavors-selector" role="radiogroup" aria-label="Select Flavor">
+              <button class="flavor-pill pill-strawberry" data-flavor="strawberry" title="Strawberry Lemon"
+                aria-label="Strawberry Lemon"></button>
+              <button class="flavor-pill pill-lime" data-flavor="lime" title="Lemon Lime"
+                aria-label="Lemon Lime"></button>
+              <button class="flavor-pill pill-grape" data-flavor="grape" title="Grape" aria-label="Grape"></button>
+              <button class="flavor-pill pill-berry active" data-flavor="berry" title="Wild Berry"
+                aria-label="Wild Berry"></button>
+              <button class="flavor-pill pill-cherry" data-flavor="cherry" title="Shirley Temple"
+                aria-label="Shirley Temple"></button>
+            </div>
+
+            <!-- Quantity & Add To Cart CTA Row -->
+            <div class="cta-row">
+              <div class="qty-stepper">
+                <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                <span class="qty-val" id="qtyVal">1</span>
+                <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+
+              <!-- Animated Add To Cart CTA Button -->
+              <button class="cart-btn" id="cartBtn">
+                <span class="cart-btn-text" id="cartBtnText">Add to cart</span>
+                <span class="cart-btn-success" id="cartBtnSuccess">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Added
+                </span>
+
+                <!-- Animated Delivery Truck -->
+                <div class="truck-van" id="truckVan">
+                  <svg class="truck-svg" viewBox="0 0 60 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Van Body -->
+                    <rect x="2" y="6" width="38" height="20" rx="3" fill="#ffffff" />
+                    <path d="M40 12L48 12L54 18L54 26L40 26V12Z" fill="#e2e8f0" />
+                    <!-- Windshield -->
+                    <path d="M42 14L47 14L51 18L42 18V14Z" fill="#3b82f6" />
+                    <!-- Wheels -->
+                    <circle cx="12" cy="26" r="5" fill="#1e293b" />
+                    <circle cx="12" cy="26" r="2" fill="#94a3b8" />
+                    <circle cx="44" cy="26" r="5" fill="#1e293b" />
+                    <circle cx="44" cy="26" r="2" fill="#94a3b8" />
+                    <!-- Cargo Parcel -->
+                    <rect x="10" y="2" width="12" height="6" rx="1" fill="#f59e0b" />
+                  </svg>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Can & Particle Atmosphere -->
+          <div class="card-visual">
+            <div class="can-atmosphere" id="canAtmosphere"></div>
+            <canvas id="fizzCanvas" class="fizz-canvas"></canvas>
+            <div class="can-wrapper" id="canWrapper">
+              <img src="assets/poppi_wild_berry.jpg" alt="Poppi Wild Berry Soda Can" class="can-img" id="canImg">
+              <div class="can-shadow"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Collapsed Tap Prompt Footer -->
+        <div class="card-tap-prompt" id="tapPrompt">
+          <span class="tap-dot"></span>
+          <span class="tap-text">TAP TO OPEN</span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Live Code Preview Showcase Panel (as seen in mockup) -->
+  <footer class="code-showcase">
+    <div class="code-grid">
+
+      <!-- index.html snippet card -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="file-dot red"></span>
+          <span class="file-name">index.html</span>
+        </div>
+        <pre class="code-content"><code><span class="c">&lt;!-- 🍓 Poppi Can -&gt; Tap to pop open --&gt;</span>
+<span class="k">&lt;button</span> <span class="a">class=</span><span class="s">"can"</span> <span class="a">id=</span><span class="s">"toggle"</span>
+  <span class="a">aria-expanded=</span><span class="s">"false"</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> <span class="a">class=</span><span class="s">"can_img"</span>
+    <span class="a">src=</span><span class="s">"poppi_wild_berry.jpg"</span><span class="k">&gt;</span>
+<span class="k">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- 5 Prebiotic flavors recolor the canvas --&gt;</span>
+<span class="k">&lt;div</span> <span class="a">class=</span><span class="s">"flavors"</span> <span class="a">role=</span><span class="s">"radiogroup"</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> <span class="a">data-flavor=</span><span class="s">"berry"</span><span class="k">/&gt;</span>
+<span class="k">&lt;/div&gt;</span></code></pre>
+      </div>
+
+      <!-- style.css snippet card -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="file-dot blue"></span>
+          <span class="file-name">style.css</span>
+        </div>
+        <pre class="code-content"><code><span class="c">/* ⚡ Radial clip-path color flood transition */</span>
+<span class="n">.color-flood</span> {
+  <span class="p">clip-path</span>: <span class="v">circle(0 at 50% 54%)</span>;
+  <span class="p">transition</span>: <span class="v">clip-path .8s ease</span>;
+}
+<span class="n">.color-flood.is-active</span> {
+  <span class="p">clip-path</span>: <span class="v">circle(150%)</span>;
+}
+
+<span class="c">/* 🎨 Dynamic theme tokens per flavor */</span>
+<span class="n">[data-flavor="berry"]</span> {
+  <span class="p">--theme-color</span>: <span class="v">#06b6d4</span>;
+}</code></pre>
+      </div>
+
+      <!-- app.js snippet card -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="file-dot yellow"></span>
+          <span class="file-name">app.js</span>
+        </div>
+        <pre class="code-content"><code><span class="c">// 🚚 Add to cart -&gt; delivery van drive + sound FX</span>
+<span class="k">async function</span> <span class="f">addToCart</span>() {
+  <span class="n">cta</span>.<span class="n">classList</span>.<span class="f">add</span>(<span class="s">'is-packing'</span>);
+  
+  <span class="k">const</span> <span class="n">drive</span> = <span class="n">truck</span>.<span class="f">animate</span>([
+    { <span class="p">transform</span>: <span class="s">'translateX(130px)'</span> }
+  ], { <span class="p">duration</span>: <span class="v">1200</span> });
+  
+  <span class="k">await</span> <span class="n">drive</span>.<span class="n">finished</span>;
+  <span class="n">confirm</span>.<span class="n">classList</span>.<span class="f">add</span>(<span class="s">'show'</span>);
+}</code></pre>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

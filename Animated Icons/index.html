@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Back - 3D Animated Interactive Login</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      
+      <!-- LEFT PANEL: 3D Character Stage -->
+      <div class="character-panel" id="characterPanel">
+        
+        <svg class="characters-svg" id="charactersSvg" viewBox="0 0 520 440" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <!-- 3D Gradients for Clay / Volumetric Depth -->
+            <!-- 1. Purple 3D Gradient (Royal Indigo -> Violet -> Deep Shadow) -->
+            <linearGradient id="clayPurple" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#9333EA" />
+              <stop offset="35%" stop-color="#7C3AED" />
+              <stop offset="70%" stop-color="#581C87" />
+              <stop offset="100%" stop-color="#3B0764" />
+            </linearGradient>
+            <!-- Purple 3D Specular Highlight -->
+            <linearGradient id="purpleSpec" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+
+            <!-- 2. Black/Obsidian 3D Cylinder Gradient -->
+            <linearGradient id="clayBlack" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="35%" stop-color="#1E293B" />
+              <stop offset="75%" stop-color="#0F172A" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+
+            <!-- 3. Yellow 3D Gold Amber Gradient -->
+            <radialGradient id="clayYellow" cx="35%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#FEF08A" />
+              <stop offset="25%" stop-color="#FBBF24" />
+              <stop offset="65%" stop-color="#D97706" />
+              <stop offset="100%" stop-color="#92400E" />
+            </radialGradient>
+
+            <!-- 4. Orange 3D Coral Sphere Gradient (Spherical Light Source top-left) -->
+            <radialGradient id="clayOrange" cx="35%" cy="25%" r="70%">
+              <stop offset="0%" stop-color="#FF9E80" />
+              <stop offset="25%" stop-color="#FF5722" />
+              <stop offset="65%" stop-color="#E64A19" />
+              <stop offset="100%" stop-color="#BF360C" />
+            </radialGradient>
+
+            <!-- 3D Eyeball Sphere Shading -->
+            <radialGradient id="eyeballShade" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="75%" stop-color="#F1F5F9" />
+              <stop offset="100%" stop-color="#CBD5E1" />
+            </radialGradient>
+
+            <!-- 3D Soft Floor Shadow Filter -->
+            <filter id="shadowBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
+            </filter>
+          </defs>
+
+          <!-- 3D Multi-Layer Floor Shadows -->
+          <ellipse cx="270" cy="397" rx="230" ry="18" fill="#cbd5e1" opacity="0.5" filter="url(#shadowBlur)" />
+          <ellipse cx="270" cy="395" rx="210" ry="10" fill="#94a3b8" opacity="0.45" />
+
+          <!-- ================= 1. PURPLE 3D CHARACTER ================= -->
+          <g id="purpleChar" class="character purple-group entrance-purple">
+            <!-- 3D Body -->
+            <path id="purpleBody" d="M192,390 L192,145 L282,145 L282,390 Z" fill="url(#clayPurple)" class="char-body"/>
+            <!-- 3D Top Bevel Highlight -->
+            <path id="purpleHighlight" d="M194,147 L280,147 L280,158 L194,158 Z" fill="url(#purpleSpec)" opacity="0.6" rx="3"/>
+            
+            <!-- 3D Face Container -->
+            <g id="purpleFace" class="char-face">
+              <!-- Left Eye Group (Blink target) -->
+              <g id="purpleEyeGroupL" class="eye-group">
+                <ellipse id="purpleEyeL" cx="230" cy="168" rx="4.2" ry="4.8" fill="#18181b" class="sclera"/>
+                <circle id="purplePupilL" cx="230" cy="168" r="2.2" fill="#ffffff" class="pupil"/>
+              </g>
+
+              <!-- Right Eye Group (Blink target) -->
+              <g id="purpleEyeGroupR" class="eye-group">
+                <ellipse id="purpleEyeR" cx="260" cy="168" rx="4.2" ry="4.8" fill="#18181b" class="sclera"/>
+                <circle id="purplePupilR" cx="260" cy="168" r="2.2" fill="#ffffff" class="pupil"/>
+              </g>
+
+              <!-- Purple Mouth -->
+              <path id="purpleMouth" d="M242,180 Q245,185 248,180" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" fill="none" class="mouth"/>
+            </g>
+          </g>
+
+          <!-- ================= 2. BLACK / OBSIDIAN 3D CHARACTER ================= -->
+          <g id="blackChar" class="character black-group entrance-black">
+            <!-- 3D Body -->
+            <path id="blackBody" d="M272,390 L272,205 L362,205 L362,390 Z" fill="url(#clayBlack)" class="char-body"/>
+            <!-- 3D Sheen Highlight -->
+            <path d="M274,207 L360,207 L360,215 L274,215 Z" fill="#ffffff" opacity="0.15" />
+            
+            <!-- 3D Face Container -->
+            <g id="blackFace" class="char-face">
+              <!-- Left Big 3D Eye -->
+              <g id="blackEyeGroupL" class="eye-group">
+                <circle cx="304" cy="222" r="8" fill="url(#eyeballShade)" class="sclera-white"/>
+                <circle id="blackPupilL" cx="304" cy="222" r="4.3" fill="#0f172a" class="pupil"/>
+                <!-- 3D Specular Eye Glints -->
+                <circle id="blackGlintL" cx="305.5" cy="220.5" r="1.6" fill="#ffffff" />
+                <circle cx="302.5" cy="224" r="0.8" fill="#ffffff" opacity="0.8" />
+              </g>
+
+              <!-- Right Big 3D Eye -->
+              <g id="blackEyeGroupR" class="eye-group">
+                <circle cx="334" cy="222" r="8" fill="url(#eyeballShade)" class="sclera-white"/>
+                <circle id="blackPupilR" cx="334" cy="222" r="4.3" fill="#0f172a" class="pupil"/>
+                <!-- 3D Specular Eye Glints -->
+                <circle id="blackGlintR" cx="335.5" cy="220.5" r="1.6" fill="#ffffff" />
+                <circle cx="332.5" cy="224" r="0.8" fill="#ffffff" opacity="0.8" />
+              </g>
+
+              <!-- Black Mouth -->
+              <path id="blackMouth" d="M317,236 Q319,239 321,236" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0" class="mouth"/>
+            </g>
+          </g>
+
+          <!-- ================= 3. YELLOW 3D CHARACTER ================= -->
+          <g id="yellowChar" class="character yellow-group entrance-yellow">
+            <!-- 3D Body (Round top arch) -->
+            <path id="yellowBody" d="M362,390 L362,250 C362,200 448,200 448,250 L448,390 Z" fill="url(#clayYellow)" class="char-body"/>
+            <!-- 3D Top Dome Highlight -->
+            <path d="M375,235 C385,215 425,215 435,235" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35"/>
+            
+            <!-- 3D Face Container -->
+            <g id="yellowFace" class="char-face">
+              <!-- Left Eye Group -->
+              <g id="yellowEyeGroupL" class="eye-group">
+                <circle cx="396" cy="268" r="3.8" fill="#18181b" class="sclera"/>
+                <circle id="yellowPupilL" cx="396" cy="268" r="1.9" fill="#ffffff" class="pupil"/>
+              </g>
+
+              <!-- Right Eye Group -->
+              <g id="yellowEyeGroupR" class="eye-group">
+                <circle cx="424" cy="268" r="3.8" fill="#18181b" class="sclera"/>
+                <circle id="yellowPupilR" cx="424" cy="268" r="1.9" fill="#ffffff" class="pupil"/>
+              </g>
+
+              <!-- 3D Beak Mouth Line -->
+              <line id="yellowMouth" x1="426" y1="280" x2="448" y2="280" stroke="#18181b" stroke-width="3.5" stroke-linecap="round" class="beak-mouth"/>
+            </g>
+          </g>
+
+          <!-- ================= 4. ORANGE 3D CHARACTER ================= -->
+          <g id="orangeChar" class="character orange-group entrance-orange">
+            <!-- 3D Body (Volumetric wide dome) -->
+            <path id="orangeBody" d="M55,390 C55,275 245,275 245,390 Z" fill="url(#clayOrange)" class="char-body"/>
+            <!-- 3D Specular Dome Highlight Patch -->
+            <ellipse cx="120" cy="305" rx="35" ry="18" fill="#ffffff" opacity="0.28" transform="rotate(-15, 120, 305)"/>
+            
+            <!-- 3D Face Container -->
+            <g id="orangeFace" class="char-face">
+              <!-- Left Eye Group -->
+              <g id="orangeEyeGroupL" class="eye-group">
+                <circle cx="138" cy="336" r="4" fill="#18181b" class="sclera"/>
+                <circle id="orangePupilL" cx="138" cy="336" r="2.1" fill="#ffffff" class="pupil"/>
+              </g>
+
+              <!-- Right Eye Group -->
+              <g id="orangeEyeGroupR" class="eye-group">
+                <circle cx="168" cy="336" r="4" fill="#18181b" class="sclera"/>
+                <circle id="orangePupilR" cx="168" cy="336" r="2.1" fill="#ffffff" class="pupil"/>
+              </g>
+
+              <!-- Orange Mouth -->
+              <path id="orangeMouth" d="M148,345 Q153,352 158,345" stroke="#18181b" stroke-width="2.6" stroke-linecap="round" fill="none" class="mouth"/>
+            </g>
+          </g>
+
+        </svg>
+
+        <!-- Dynamic reaction badge -->
+        <div class="reaction-tag" id="reactionTag">
+          <span class="tag-icon">👀</span>
+          <span class="tag-text">Watching you!</span>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Clean Modern Login Form -->
+      <div class="form-panel">
+        
+        <!-- Top Logo Icon (4-point sparkle star) -->
+        <div class="logo-box" id="logoBox" title="Replay Entrance Jump!">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"/>
+          </svg>
+        </div>
+
+        <div class="header-text">
+          <h1>Welcome back!</h1>
+          <p>Please enter your details</p>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off" onsubmit="event.preventDefault(); handleLogin();">
+          
+          <!-- Email Input -->
+          <div class="input-group" id="emailGroup">
+            <label for="emailInput">Email</label>
+            <div class="input-field-wrapper">
+              <input 
+                type="text" 
+                id="emailInput" 
+                name="custom_user_email_field" 
+                placeholder="hello@sazdacademy.in" 
+                required 
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="input-group" id="passwordGroup">
+            <label for="passwordInput">Password</label>
+            <div class="input-field-wrapper">
+              <input 
+                type="password" 
+                id="passwordInput" 
+                name="custom_user_secret_code" 
+                placeholder="••••••••••••" 
+                required 
+                autocomplete="new-password"
+              />
+              <button 
+                type="button" 
+                id="togglePasswordBtn" 
+                class="icon-button" 
+                aria-label="Toggle password visibility" 
+                title="Show/Hide Password"
+              >
+                <!-- Eye Icon (Show) -->
+                <svg id="eyeIcon" class="eye-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <!-- Eye Off Icon (Hide) -->
+                <svg id="eyeOffIcon" class="eye-svg hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                  <line x1="2" y1="2" x2="22" y2="22"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Options: Remember Me & Forgot Password -->
+          <div class="form-options">
+            <label class="remember-me" id="rememberMeLabel">
+              <input type="checkbox" id="rememberMe" checked />
+              <span class="custom-checkbox"></span>
+              <span class="checkbox-label">Remember for 30 days</span>
+            </label>
+            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="loginBtn" class="btn btn-primary">
+            <span class="btn-text">Log in</span>
+          </button>
+
+          <!-- Google Login Button -->
+          <button type="button" class="btn btn-google" id="googleBtn">
+            <svg class="google-icon" width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.15C3.27 21.37 7.36 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.26C.46 8.17 0 9.99 0 12s.46 3.83 1.26 5.42l4.02-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.27 2.63 1.26 6.58l4.02 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+            <span>Log in with Google</span>
+          </button>
+
+        </form>
+
+        <!-- Footer Sign Up prompt -->
+        <div class="form-footer">
+          <p>Don't have an account? <a href="#" class="signup-link" id="signupLink">Sign Up</a></p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

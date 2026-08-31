@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Shadow & Gradients -->
+    <linearGradient id="sazdOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a00" />
+      <stop offset="100%" stop-color="#e65100" />
+    </linearGradient>
+    <linearGradient id="sazdNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c2340" />
+      <stop offset="100%" stop-color="#071526" />
+    </linearGradient>
+  </defs>
+
+  <!-- Optional Background (Transparent / Clean White) -->
+  <rect width="100%" height="100%" fill="transparent" />
+
+  <g transform="translate(0, 30)">
+    <!-- ================= 1. GRADUATION CAP (MORTARBOARD) ================= -->
+    <!-- Cap Diamond Flat Top -->
+    <path d="M400,125 L550,185 L400,245 L250,185 Z" fill="url(#sazdNavyGrad)" />
+    <!-- Cap Skull Cap / Headband -->
+    <path d="M330,217 L330,255 C330,278 470,278 470,255 L470,217 C440,230 360,230 330,217 Z" fill="url(#sazdNavyGrad)" />
+    <!-- Cap Center Button -->
+    <circle cx="400" cy="185" r="7" fill="#e65100" />
+    <!-- Tassel String & Brush -->
+    <path d="M400,185 Q515,200 525,260" fill="none" stroke="url(#sazdNavyGrad)" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Tassel Hanging Fringe -->
+    <path d="M518,260 L532,260 L527,300 L518,260 Z" fill="url(#sazdNavyGrad)" />
+
+    <!-- ================= 2. MAIN "SAZD" TYPOGRAPHY ================= -->
+
+    <!-- LETTER 'S' (Navy Blue) -->
+    <path d="M120,405 L265,405 L265,355 L180,355 C160,355 150,345 150,330 C150,315 160,305 180,305 L260,305 L260,255 L135,255 C90,255 75,285 75,325 C75,370 95,405 120,405 Z
+             M240,415 L95,415 L95,465 L180,465 C200,465 210,475 210,490 C210,505 200,515 180,515 L100,515 L100,565 L225,565 C270,565 285,535 285,495 C285,450 265,415 240,415 Z" 
+          fill="url(#sazdNavyGrad)" />
+
+    <!-- LETTER 'A' (Orange Stylized with Inner Notch) -->
+    <path d="M340,265 L460,265 L555,510 L480,510 L445,420 L370,455 L355,420 L430,385 L400,310 L340,470 L300,470 Z" 
+          fill="url(#sazdOrangeGrad)" />
+
+    <!-- OPEN BOOK FORMING BASE OF 'A' -->
+    <!-- Orange Page Edges / Lining -->
+    <path d="M255,525 Q320,495 395,540 Q320,510 255,525 Z" fill="#ff7a00" />
+    <path d="M405,540 Q480,495 545,525 Q480,510 405,540 Z" fill="#ff7a00" />
+    <!-- Navy Solid Book Wings -->
+    <path d="M250,540 Q325,505 400,555 Q325,520 250,540 Z" fill="url(#sazdNavyGrad)" />
+    <path d="M400,555 Q475,505 550,540 Q475,520 400,555 Z" fill="url(#sazdNavyGrad)" />
+    <path d="M250,540 L240,565 Q325,535 400,580 Q475,535 560,565 L550,540 Q475,515 400,560 Q325,515 250,540 Z" fill="url(#sazdNavyGrad)" />
+
+    <!-- LETTER 'Z' (Navy Blue) -->
+    <path d="M515,275 L675,275 L675,325 L585,495 L685,495 L685,545 L505,545 L505,495 L595,325 L515,325 Z" 
+          fill="url(#sazdNavyGrad)" />
+
+    <!-- LETTER 'D' (Navy Blue) -->
+    <path d="M705,275 L800,275 C855,275 885,310 885,410 C885,510 855,545 800,545 L705,545 Z 
+             M760,325 L760,495 L795,495 C825,495 830,470 830,410 C830,350 825,325 795,325 Z" 
+          fill="url(#sazdNavyGrad)" />
+
+    <!-- ================= 3. SEPARATOR LINE ================= -->
+    <line x1="75" y1="620" x2="885" y2="620" stroke="url(#sazdOrangeGrad)" stroke-width="4" stroke-linecap="round" />
+
+    <!-- ================= 4. TEXT "SAZD Academy" ================= -->
+    <g transform="translate(480, 715)">
+      <text text-anchor="middle" font-family="'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="76" letter-spacing="-1">
+        <tspan fill="#0c2340">SAZD </tspan>
+        <tspan fill="#e65100">Academy</tspan>
+      </text>
+    </g>
+
+    <!-- ================= 5. TAGLINE "— Learn. Build. Grow. —" ================= -->
+    <g transform="translate(480, 775)">
+      <!-- Left line -->
+      <line x1="-370" y1="-7" x2="-260" y2="-7" stroke="#0c2340" stroke-width="3" stroke-linecap="round" />
+      <text text-anchor="middle" font-family="'Plus Jakarta Sans', 'Outfit', sans-serif" font-weight="700" font-size="34" fill="#0c2340" letter-spacing="7">
+        Learn. Build. Grow.
+      </text>
+      <!-- Right line -->
+      <line x1="260" y1="-7" x2="370" y2="-7" stroke="#0c2340" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>
